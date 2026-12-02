@@ -13,5 +13,8 @@ const RECIPE =
   "\u2014 just sweet heat at midnight.";
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+if (RECIPE.length < 1 || RECIPE.length > 600) {
+  throw new Error(`recipe must be 1-600 characters, got ${RECIPE.length}`);
+}
 mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, "entry.txt"), RECIPE, "utf8");
